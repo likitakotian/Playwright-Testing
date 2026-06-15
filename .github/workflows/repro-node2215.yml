@@ -1,0 +1,22 @@
+name: Repro - conditions.includes on Node 22.15
+on:
+  push:
+    branches: [ repro/playwright-161-conditions-bug, main ]
+    paths:
+      - 'repro/**'
+      - '.github/workflows/repro-node2215.yml'
+  workflow_dispatch:
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.15.0'
+      - name: Install dependencies
+        working-directory: repro
+        run: npm ci
+      - name: Run repro test (expected to fail on 1.61.0 + Node 22.15)
+        working-directory: repro
+        run: npx playwright test
